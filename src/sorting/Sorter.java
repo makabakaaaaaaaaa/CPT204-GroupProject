@@ -9,6 +9,18 @@ import model.CandidateLocation;
  */
 public interface Sorter {
     List<CandidateLocation> sort(List<CandidateLocation> locations);
-
-    int compareByRankingRule(CandidateLocation first, CandidateLocation second);
+    /**
+     * Common ranking rule:
+     * 1. Higher priorityScore comes first.
+     * 2. If priorityScore is equal, smaller locationId comes first.
+     */
+   default int compareByRankingRule(CandidateLocation first, CandidateLocation second){
+       if(first.getPriorityScore() > second.getPriorityScore()){
+           return -1;
+       }
+       if(first.getPriorityScore() < second.getPriorityScore()){
+           return 1;
+       }
+       return first.getLocationId().compareTo(second.getLocationId());
+   }
 }

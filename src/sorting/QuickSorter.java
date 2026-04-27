@@ -13,10 +13,4 @@ public class QuickSorter implements Sorter {
         // TODO: Implement quick sort workflow.
         return List.of();
     }
-
-    @Override
-    public int compareByRankingRule(CandidateLocation first, CandidateLocation second) {
-        // TODO: Implement common ranking comparison rule.
-        return 0;
-    }
 }

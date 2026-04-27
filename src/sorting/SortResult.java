@@ -1,5 +1,6 @@
 package sorting;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import model.CandidateLocation;
@@ -15,36 +16,49 @@ public class SortResult {
     private List<CandidateLocation> topTenLocations;
 
     public SortResult() {
-        // TODO: Initialize sort result fields.
+        this.datasetName = "";
+        this.algorithmName = "";
+        this.runtime = 0;
+        this.sortedLocations = new ArrayList<>();
+        this.topTenLocations = new ArrayList<>();
     }
 
     public SortResult(String datasetName, String algorithmName, long runtime,
             List<CandidateLocation> sortedLocations, List<CandidateLocation> topTenLocations) {
-        // TODO: Initialize sort result fields with input values.
+        this.datasetName = datasetName;
+        this.algorithmName = algorithmName;
+        this.runtime = runtime;
+        this.sortedLocations = new ArrayList<>(sortedLocations);
+        this.topTenLocations = new ArrayList<>(topTenLocations);
     }
 
     public String getDatasetName() {
-        // TODO: Return dataset name.
-        return null;
+        return this.datasetName;
     }
 
     public String getAlgorithmName() {
-        // TODO: Return algorithm name.
-        return null;
+        return this.algorithmName;
     }
 
     public long getRuntime() {
-        // TODO: Return runtime value.
-        return 0;
+        return this.runtime;
     }
 
     public List<CandidateLocation> getSortedLocations() {
-        // TODO: Return sorted locations.
-        return List.of();
+        return this.sortedLocations;
     }
 
     public List<CandidateLocation> getTopTenLocations() {
-        // TODO: Return top ten locations.
-        return List.of();
+        return this.topTenLocations;
+    }
+
+    @Override
+    public String toString() {
+        return "SortResult [datasetName=" + datasetName
+                + ", algorithmName=" + algorithmName
+                + ", runtime=" + runtime
+                + ", topTenLocations=" + topTenLocations
+                + "]";
+
     }
 }

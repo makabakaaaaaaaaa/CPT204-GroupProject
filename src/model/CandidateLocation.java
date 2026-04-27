@@ -8,20 +8,25 @@ public class CandidateLocation {
     private double priorityScore;
 
     public CandidateLocation() {
-        // TODO: Initialize candidate location fields.
+        this.locationId = "";
+        this.priorityScore = 0.0;
     }
 
     public CandidateLocation(String locationId, double priorityScore) {
-        // TODO: Initialize candidate location fields with input values.
+        this.locationId = locationId;
+        this.priorityScore = priorityScore;
     }
 
     public String getLocationId() {
-        // TODO: Return location identifier.
-        return null;
+        return this.locationId;
     }
 
     public double getPriorityScore() {
-        // TODO: Return priority score.
-        return 0;
+        return this.priorityScore;
+    }
+
+    @Override
+    public String toString() {
+        return "CandidateLocation [locationId=" + locationId + ", priorityScore=" + priorityScore + "]";
     }
 }
