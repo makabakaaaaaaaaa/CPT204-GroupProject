@@ -1,6 +1,7 @@
 package sorting;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import model.CandidateLocation;
 
@@ -8,15 +9,39 @@ import model.CandidateLocation;
  * Defines benchmarking method signatures for sort performance evaluation.
  */
 public class SortBenchmark {
-    public SortResult measureRuntime(String datasetName, String algorithmName, Sorter sorter,
-            List<CandidateLocation> input) {
-        // TODO: Measure sorter runtime and return a benchmark result.
-        return null;
-    }
+    public SortResult measureRuntime(String datasetName, String algorithmName, Sorter sorter, List<CandidateLocation> input) {
+        int repetitions = 3;
+        Long totalRuntime = 0L;
+        List<CandidateLocation> finalSortedLocations = null;
+        List<CandidateLocation> finalTopTen = null;
 
-    public List<SortResult> runRepeatedTests(String datasetName, String algorithmName, Sorter sorter,
-            List<CandidateLocation> input, int repetitions) {
-        // TODO: Run repeated benchmark tests.
-        return List.of();
+        for (int i = 0; i < repetitions; i++) {
+            List<CandidateLocation> copy = new ArrayList<>(input);
+
+            long startTime = System.nanoTime();
+            List<CandidateLocation> sortedLocations = sorter.sort(copy);
+            long endTime = System.nanoTime();
+
+            long runtime = endTime - startTime;
+            totalRuntime += runtime;
+
+            finalSortedLocations = sortedLocations;
+            finalTopTen = extractTopTen(sortedLocations);
+        }
+
+        long averageRuntime = totalRuntime / repetitions;
+
+        SortResult result = new SortResult(datasetName, algorithmName, averageRuntime, finalSortedLocations, finalTopTen);
+        return result;
+    }
+    
+    private List<CandidateLocation> extractTopTen(List<CandidateLocation> locations){
+        List<CandidateLocation> topTen = new ArrayList<>();
+
+        int limit = Math.min(10, locations.size());
+        for (int i = 0; i < limit; i++) {
+            topTen.add(locations.get(i));
+        }
+        return topTen;
     }
 }

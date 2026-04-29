@@ -27,6 +27,8 @@ public class CandidateLocation {
 
     @Override
     public String toString() {
-        return "CandidateLocation [locationId=" + locationId + ", priorityScore=" + priorityScore + "]";
+        return "CandidateLocation [locationId=" + locationId
+                + ", priorityScore=" + priorityScore
+                + "]";
     }
 }
