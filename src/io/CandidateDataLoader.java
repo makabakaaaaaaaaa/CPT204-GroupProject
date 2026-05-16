@@ -12,9 +12,7 @@ import model.CandidateLocation;
  * Defines candidate dataset loading entry points for Task A inputs.
  */
 public class CandidateDataLoader {
-    public List<CandidateLocation> readCandidatesA() {
-        return readFromFile("src/data/candidates_A.csv");
-    }
+    public List<CandidateLocation> readCandidatesA() {return readFromFile("src/data/candidates_A.csv");}
 
     public List<CandidateLocation> readCandidatesB() {
         return readFromFile("src/data/candidates_B.csv");

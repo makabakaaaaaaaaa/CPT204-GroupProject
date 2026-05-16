@@ -4,30 +4,37 @@ import java.util.List;
 import model.CandidateLocation;
 
 /**
- * Bubble sort skeleton implementation for candidate locations.
+ * Optimized Bubble Sort implementation for candidate locations.
  */
 public class BubbleSorter implements Sorter {
     @Override
     public List<CandidateLocation> sort(List<CandidateLocation> locations) {
-            boolean needNextPass = true;
-            CandidateLocation temp;
-            for (int k = 1; k < locations.size() && needNextPass; k++) {
-                // Array may be sorted and next pass not needed
-                needNextPass = false;
-                for (int i = 0; i < locations.size() - k; i++) {
-                    if (compareByRankingRule(locations.get(i), locations.get(i + 1)) > 0) {
-                        // Swap list[i] with list[i + 1]
-                        temp = locations.get(i);
-                        locations.set(i,locations.get(i + 1));
-                        locations.set(i + 1, temp);
+        int n = locations.size();
+        boolean swapped = true;
 
-                        needNextPass = true; // Next pass still needed
-                    }
+        while (swapped) {
+            swapped = false;
+            int lastSwapIndex = 0;
+
+            for (int i = 1; i < n; i++) {
+                if (compareByRankingRule(locations.get(i - 1), locations.get(i)) > 0) {
+                    swap(locations, i - 1, i);
+                    swapped = true;
+                    lastSwapIndex = i;
                 }
             }
+
+            // Elements after lastSwapIndex are already in correct order
+            n = lastSwapIndex;
+        }
+
         return locations;
     }
+
+    private void swap(List<CandidateLocation> locations, int i, int j) {
+        CandidateLocation temp = locations.get(i);
+        locations.set(i, locations.get(j));
+        locations.set(j, temp);
+    }
 }
-
-
 

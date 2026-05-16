@@ -1,0 +1,562 @@
+.root {
+  -fx-background-color: #ffffff;
+}
+
+.root-dark {
+  -fx-background-color: #ffffff;
+  -fx-font-family: "Segoe UI", "Arial", sans-serif;
+  -fx-text-fill: #1f2937;
+}
+
+.app-root {
+  -fx-background-color: #f5f7fa;
+}
+
+.content-root {
+  -fx-background-color: #ffffff;
+}
+
+.sidebar {
+  -fx-background-color: #101a2a;
+  -fx-border-color: #1c2a40;
+  -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-item {
+  -fx-background-color: transparent;
+  -fx-text-fill: #b9c6de;
+  -fx-font-size: 14px;
+  -fx-alignment: CENTER_LEFT;
+  -fx-padding: 10 12 10 12;
+  -fx-background-radius: 10;
+}
+
+.sidebar-item:hover {
+  -fx-background-color: #1a2a42;
+  -fx-text-fill: #eef4ff;
+}
+
+.sidebar-item-selected {
+  -fx-background-color: #224d9a;
+  -fx-text-fill: white;
+}
+
+.page-title {
+  -fx-text-fill: #111827;
+  -fx-font-size: 26px;
+  -fx-font-weight: bold;
+}
+
+.page-subtitle {
+  -fx-text-fill: #4b5563;
+  -fx-font-size: 14px;
+  -fx-font-weight: 600;
+}
+
+.card-title {
+  -fx-font-weight: bold;
+}
+
+.card {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 14;
+  -fx-padding: 16;
+  -fx-border-color: #e6ebf4;
+  -fx-border-radius: 14;
+  -fx-border-width: 1;
+  -fx-effect: dropshadow(gaussian, rgba(17, 24, 39, 0.08), 10, 0.15, 0, 2);
+}
+
+.root-dark .card,
+.root-dark .summary-card,
+.root-dark .module-card {
+  -fx-background-color: #ffffff;
+}
+
+.card-hover:hover {
+  -fx-background-color: #eef3fb;
+}
+
+.module-card {
+  -fx-min-height: 235;
+  -fx-pref-height: 235;
+}
+
+.status-completed {
+  -fx-background-color: #167a3a;
+  -fx-text-fill: #ffffff;
+  -fx-padding: 6 14;
+  -fx-background-radius: 999;
+  -fx-font-weight: bold;
+  -fx-opacity: 1;
+}
+
+.status-progress {
+  -fx-background-color: #a16207;
+  -fx-text-fill: #ffffff;
+  -fx-padding: 6 14;
+  -fx-background-radius: 999;
+  -fx-font-weight: bold;
+  -fx-opacity: 1;
+}
+
+.primary-button {
+  -fx-background-color: #2e65d3;
+  -fx-text-fill: white;
+  -fx-background-radius: 10;
+  -fx-padding: 8 14 8 14;
+}
+
+.primary-button:hover {
+  -fx-background-color: #3b75ea;
+}
+
+.secondary-button {
+  -fx-background-color: #253249;
+  -fx-text-fill: #dbe7ff;
+  -fx-background-radius: 10;
+  -fx-padding: 8 14 8 14;
+}
+
+.secondary-button:hover {
+  -fx-background-color: #2d3d58;
+}
+
+.secondary-button-light {
+  -fx-background-color: #ffffff;
+  -fx-text-fill: #0f172a;
+  -fx-background-radius: 10;
+  -fx-border-color: #d7dfe8;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 8 14 8 14;
+}
+
+.secondary-button-light:hover {
+  -fx-background-color: #f8fafc;
+}
+
+.summary-card {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 12;
+}
+
+.summary-title {
+  -fx-text-fill: #0f172a;
+  -fx-font-size: 13px;
+  -fx-font-weight: 700;
+}
+
+.summary-value {
+  -fx-text-fill: #0f172a;
+  -fx-font-size: 19px;
+  -fx-font-weight: 700;
+}
+
+.summary-subtitle {
+  -fx-text-fill: #64748b;
+  -fx-font-size: 12px;
+}
+
+.summary-accent-blue {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #0b67e3;
+  -fx-border-width: 1 1 1 4;
+}
+
+.summary-accent-green {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #16a34a;
+  -fx-border-width: 1 1 1 4;
+}
+
+.summary-accent-purple {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #6d5df6;
+  -fx-border-width: 1 1 1 4;
+}
+
+.dataset-combo {
+  -fx-pref-width: 170;
+}
+
+.table-dark .table-view,
+.table-dark {
+  -fx-background-color: #f6f8fc;
+  -fx-border-color: #e6ebf4;
+  -fx-border-width: 1;
+  -fx-border-radius: 10;
+}
+
+.table-dark .column-header-background {
+  -fx-background-color: #eaf0fa;
+}
+
+.table-dark .column-header,
+.table-dark .filler {
+  -fx-background-color: transparent;
+}
+
+.table-dark .label {
+  -fx-text-fill: #1f2937;
+}
+
+.table-dark .table-row-cell {
+  -fx-background-color: #f6f8fc;
+  -fx-text-fill: #1f2937;
+}
+
+.table-dark .table-row-cell:filled:selected {
+  -fx-background-color: #dbe8ff;
+}
+
+.chart-card .chart-plot-background {
+  -fx-background-color: #f8faff;
+}
+
+.chart-card .default-color0.chart-bar {
+  -fx-bar-fill: #3c78f0;
+}
+
+.chart-card .axis-label,
+.chart-card .chart-title {
+  -fx-text-fill: #1f2937;
+}
+
+.chart-card .axis {
+  -fx-tick-label-fill: #4b5563;
+}
+
+.chart-card .chart-vertical-grid-lines,
+.chart-card .chart-horizontal-grid-lines {
+  -fx-stroke: #e6ebf4;
+}
+
+.runtime-row .label {
+  -fx-text-fill: #0f172a;
+}
+
+.runtime-track {
+  -fx-background-color: #e8edf6;
+  -fx-background-radius: 6;
+}
+
+.runtime-bar-blue {
+  -fx-background-color: #0b67e3;
+  -fx-background-radius: 6;
+}
+
+.runtime-bar-purple {
+  -fx-background-color: #6d5df6;
+  -fx-background-radius: 6;
+}
+
+.runtime-best {
+  -fx-font-weight: 700;
+  -fx-text-fill: #0b67e3;
+}
+
+.table-card .table-view,
+.taska-table {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #dde3ea;
+  -fx-border-width: 1;
+  -fx-border-radius: 10;
+}
+
+.taska-table .column-header-background {
+  -fx-background-color: #f2f6fc;
+}
+
+.taska-table .table-row-cell {
+  -fx-background-color: #ffffff;
+  -fx-text-fill: #0f172a;
+}
+
+.taska-table .table-row-cell:odd {
+  -fx-background-color: #f9fbff;
+}
+
+.taska-table .table-row-cell:filled:selected {
+  -fx-background-color: #dbe8ff;
+}
+
+.insight-card {
+  -fx-background-color: #ffffff;
+}
+
+.insight-column {
+  -fx-background-color: #ffffff;
+}
+
+.taska-page .insight-key {
+  -fx-text-fill: #0f172a;
+}
+
+.hint-bar {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 8;
+  -fx-padding: 8 12 8 12;
+  -fx-border-color: #dde3ea;
+  -fx-border-radius: 8;
+  -fx-border-width: 1;
+}
+
+.hint-inline {
+  -fx-text-fill: #94a3b8;
+  -fx-font-size: 12px;
+}
+
+.page-content {
+  -fx-padding: 0;
+}
+
+.content-wrapper {
+  -fx-padding: 80 80 40 90;
+  -fx-spacing: 24;
+}
+
+.home-content {
+  -fx-spacing: 24;
+}
+
+.home-header {
+  -fx-spacing: 8;
+}
+
+.workflow-card {
+  -fx-padding: 20;
+  -fx-min-height: 122;
+}
+
+.workflow-row {
+  -fx-spacing: 32;
+  -fx-alignment: CENTER_LEFT;
+}
+
+.workflow-step {
+  -fx-background-color: #f6f8fc;
+  -fx-background-radius: 12;
+  -fx-border-color: #e6ebf4;
+  -fx-border-radius: 12;
+  -fx-padding: 6 10 6 10;
+}
+
+.home-module-row {
+  -fx-spacing: 22;
+}
+
+.home-summary-row {
+  -fx-spacing: 18;
+}
+
+.home-summary-card {
+  -fx-padding: 20;
+  -fx-min-height: 110;
+  -fx-pref-height: 110;
+}
+
+.root-dark .label {
+  -fx-text-fill: #1f2937;
+}
+
+.root-dark .status-completed,
+.root-dark .status-progress {
+  -fx-text-fill: #ffffff;
+}
+
+.sidebar .page-title,
+.sidebar .label {
+  -fx-text-fill: #e8edf6;
+}
+
+/* Home scoped styles (independent from Task A) */
+.home-page .page-title {
+  -fx-text-fill: #111827;
+  -fx-font-size: 26px;
+  -fx-font-weight: bold;
+}
+
+.home-page .page-subtitle {
+  -fx-text-fill: #4b5563;
+  -fx-font-size: 14px;
+  -fx-font-weight: 600;
+}
+
+.home-page .card-title {
+  -fx-font-weight: 700;
+  -fx-text-fill: #0f172a;
+}
+
+.home-page .card {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 14;
+  -fx-padding: 16;
+  -fx-border-color: #e6ebf4;
+  -fx-border-radius: 14;
+  -fx-border-width: 1;
+  -fx-effect: dropshadow(gaussian, rgba(17, 24, 39, 0.08), 10, 0.15, 0, 2);
+}
+
+.home-page .summary-card {
+  -fx-background-color: #ffffff;
+}
+
+.home-page-content {
+  -fx-padding: 0;
+}
+
+.home-content-wrapper {
+  -fx-padding: 32 28 30 34;
+  -fx-spacing: 24;
+}
+
+.home-page .home-header {
+  -fx-spacing: 8;
+}
+
+.home-page .home-workflow-card {
+  -fx-padding: 20;
+  -fx-min-height: 108;
+}
+
+.home-page .home-workflow-row {
+  -fx-spacing: 28;
+  -fx-alignment: CENTER_LEFT;
+}
+
+.home-page .home-workflow-note {
+  -fx-text-fill: #64748b;
+  -fx-font-size: 12px;
+}
+
+.home-page .home-module-row {
+  -fx-spacing: 22;
+}
+
+.home-page .home-summary-row {
+  -fx-spacing: 20;
+}
+
+.home-page .home-module-card {
+  -fx-min-height: 254;
+  -fx-pref-height: 254;
+}
+
+.home-page .home-summary-card {
+  -fx-padding: 20;
+  -fx-min-height: 110;
+  -fx-pref-height: 110;
+}
+
+.home-page .home-summary-accent-blue {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #0b67e3;
+  -fx-border-width: 1 1 1 4;
+}
+
+.home-page .home-summary-accent-green {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #16a34a;
+  -fx-border-width: 1 1 1 4;
+}
+
+.home-page .home-summary-accent-purple {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #6d5df6;
+  -fx-border-width: 1 1 1 4;
+}
+
+.module-description-label {
+  -fx-font-size: 13px;
+  -fx-text-fill: #0f172a;
+}
+
+.module-evidence-label {
+  -fx-font-size: 13px;
+  -fx-text-fill: #334155;
+}
+
+/* Task A scoped styles (restore/fix to previous Task A parameters) */
+.taska-page .page-title {
+  -fx-text-fill: #111827;
+  -fx-font-size: 26px;
+  -fx-font-weight: bold;
+}
+
+.taska-page .page-subtitle {
+  -fx-text-fill: #4b5563;
+  -fx-font-size: 14px;
+  -fx-font-weight: 600;
+}
+
+.taska-page .card {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 14;
+  -fx-padding: 16;
+  -fx-border-color: #dde3ea;
+  -fx-border-radius: 14;
+  -fx-border-width: 1;
+  -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.1), 14, 0, 0, 4);
+}
+
+.taska-page .summary-card {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 14;
+  -fx-border-color: #dde3ea;
+  -fx-border-width: 1;
+  -fx-border-radius: 14;
+}
+
+.taska-page .summary-accent-blue {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #0b67e3;
+  -fx-border-width: 1 1 1 4;
+}
+
+.taska-page .summary-accent-green {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #16a34a;
+  -fx-border-width: 1 1 1 4;
+}
+
+.taska-page .summary-accent-purple {
+  -fx-border-color: #dde3ea #dde3ea #dde3ea #6d5df6;
+  -fx-border-width: 1 1 1 4;
+}
+
+.taska-page .summary-title {
+  -fx-text-fill: #0f172a;
+  -fx-font-size: 13px;
+  -fx-font-weight: 700;
+}
+
+.taska-page .summary-value {
+  -fx-text-fill: #0f172a;
+  -fx-font-size: 19px;
+  -fx-font-weight: 700;
+}
+
+.taska-page .summary-subtitle {
+  -fx-text-fill: #64748b;
+  -fx-font-size: 12px;
+}
+
+.taska-page .benchmark-card,
+.taska-page .recommendation-card {
+  -fx-padding: 14;
+}
+
+.taska-page .info-card-title {
+  -fx-font-size: 14px;
+  -fx-font-weight: 700;
+  -fx-text-fill: #0f172a;
+}
+
+.taska-page .info-card-main-value {
+  -fx-font-size: 16px;
+  -fx-font-weight: 700;
+  -fx-text-fill: #0b67e3;
+}
+
+.taska-page .info-card-body {
+  -fx-font-size: 13px;
+  -fx-text-fill: #334155;
+}
+
+.taska-page .info-card-muted {
+  -fx-font-size: 12px;
+  -fx-text-fill: #64748b;
+}
