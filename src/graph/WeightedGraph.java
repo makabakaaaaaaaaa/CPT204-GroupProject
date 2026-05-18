@@ -1,6 +1,6 @@
 package graph;
 
-import java.util.List;
+import java.util.*;
 
 import model.Edge;
 
@@ -8,17 +8,39 @@ import model.Edge;
  * Represents an undirected weighted graph structure.
  */
 public class WeightedGraph {
-    public void addUndirectedEdge(String from, String to, double weight) {
-        // TODO: Add an undirected weighted edge to internal storage.
+    private List<Edge> [] neighbors;
+
+    public WeightedGraph(int numNodes) {
+        neighbors = new ArrayList[numNodes];
+        for (int i = 0; i < numNodes; i++) {
+            neighbors[i] = new ArrayList<>();
+        }
     }
 
-    public List<Edge> getNeighbors(String locationId) {
-        // TODO: Return neighbor edges for the given location.
-        return List.of();
+    public void addUndirectedEdge(int from, int to, double weight) {
+        Edge e = new Edge(from, to, weight);
+        if (!neighbors[from].contains(e)) {
+            neighbors[from].add(e);
+        }
+
+        Edge reverse = new Edge(to, from, weight);
+        if (!neighbors[to].contains(reverse)) {
+            neighbors[to].add(reverse);
+        }
     }
 
-    public boolean containsLocation(String locationId) {
-        // TODO: Check whether a location exists in the graph.
-        return false;
+    public List<Edge> getNeighbors(int nodeID) {
+        if(nodeID < 0 || nodeID >= neighbors.length) {
+            return List.of();
+        }
+        return neighbors[nodeID];
+    }
+
+    public boolean containsLocation(int nodeID) {
+        return nodeID >= 0 && nodeID < neighbors.length;
+    }
+
+    public int getSize(){
+        return neighbors.length;
     }
 }

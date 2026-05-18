@@ -111,6 +111,10 @@ public class TaskAResultAdapter {
         return runtimeData.getOrDefault(datasetName, Map.of());
     }
 
+    public Map<String, Map<String, Long>> getAllRuntimeData() {
+        return runtimeData;
+    }
+
     public ObservableList<TargetRow> getTopTargets(String datasetName) {
         return topTargets.getOrDefault(datasetName, FXCollections.observableArrayList());
     }

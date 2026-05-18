@@ -6,42 +6,40 @@ import java.util.List;
  * Represents a shortest-path result for a route request.
  */
 public class PathResult {
-    private String start;
-    private String end;
-    private List<String> waypoints;
-    private List<String> path;
+    private int start;
+    private int end;
+    private List<Integer> waypoints;
+    private List<Integer> path;
     private double totalCost;
 
     public PathResult() {
-        // TODO: Initialize path result fields.
     }
 
-    public PathResult(String start, String end, List<String> waypoints, List<String> path, double totalCost) {
-        // TODO: Initialize path result fields with input values.
+    public PathResult(int start, int end, List<Integer> waypoints, List<Integer> path, double totalCost) {
+        this.start = start;
+        this.end = end;
+        this.waypoints = waypoints;
+        this.path = path;
+        this.totalCost = totalCost;
     }
 
-    public String getStart() {
-        // TODO: Return start location id.
-        return null;
+    public int getStart() {
+        return this.start;
     }
 
-    public String getEnd() {
-        // TODO: Return end location id.
-        return null;
+    public int getEnd() {
+        return this.end;
     }
 
-    public List<String> getWaypoints() {
-        // TODO: Return waypoint location ids.
-        return List.of();
+    public List<Integer> getWaypoints() {
+        return this.waypoints;
     }
 
-    public List<String> getPath() {
-        // TODO: Return full path location ids.
-        return List.of();
+    public List<Integer> getPath() {
+        return this.path;
     }
 
     public double getTotalCost() {
-        // TODO: Return total path cost.
-        return 0;
+        return this.totalCost;
     }
 }

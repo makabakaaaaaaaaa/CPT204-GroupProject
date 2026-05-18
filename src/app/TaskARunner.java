@@ -50,23 +50,23 @@ public class TaskARunner {
     }
 
     public void runBenchmarking() {
-        SortBenchmark sortBenchmark = new SortBenchmark();
+       SortBenchmark sortBenchmark = new SortBenchmark();
 
-        Sorter bubbleSorter = new BubbleSorter();
-        Sorter quickSorter = new QuickSorter();
-        Sorter mergeSorter = new MergeSorter();
+       Sorter bubbleSorter = new BubbleSorter();
+       Sorter quickSorter = new QuickSorter();
+       Sorter mergeSorter = new MergeSorter();
 
-        sortResults.add(sortBenchmark.measureRuntime("A", "Bubble Sort", bubbleSorter, candidateLocationsA));
-        sortResults.add(sortBenchmark.measureRuntime("A", "Quick Sort", quickSorter, candidateLocationsA));
-        sortResults.add(sortBenchmark.measureRuntime("A", "Merge Sort", mergeSorter, candidateLocationsA));
+       sortResults.add(sortBenchmark.measureRuntime("A", "Bubble Sort", bubbleSorter, candidateLocationsA));
+       sortResults.add(sortBenchmark.measureRuntime("A", "Quick Sort", quickSorter, candidateLocationsA));
+       sortResults.add(sortBenchmark.measureRuntime("A", "Merge Sort", mergeSorter, candidateLocationsA));
 
-        sortResults.add(sortBenchmark.measureRuntime("B", "Bubble Sort", bubbleSorter, candidateLocationsB));
-        sortResults.add(sortBenchmark.measureRuntime("B", "Quick Sort", quickSorter, candidateLocationsB));
-        sortResults.add(sortBenchmark.measureRuntime("B", "Merge Sort", mergeSorter, candidateLocationsB));
+       sortResults.add(sortBenchmark.measureRuntime("B", "Bubble Sort", bubbleSorter, candidateLocationsB));
+       sortResults.add(sortBenchmark.measureRuntime("B", "Quick Sort", quickSorter, candidateLocationsB));
+       sortResults.add(sortBenchmark.measureRuntime("B", "Merge Sort", mergeSorter, candidateLocationsB));
 
-        sortResults.add(sortBenchmark.measureRuntime("C", "Bubble Sort", bubbleSorter, candidateLocationsC));
-        sortResults.add(sortBenchmark.measureRuntime("C", "Quick Sort", quickSorter, candidateLocationsC));
-        sortResults.add(sortBenchmark.measureRuntime("C", "Merge Sort", mergeSorter, candidateLocationsC));
+       sortResults.add(sortBenchmark.measureRuntime("C", "Bubble Sort", bubbleSorter, candidateLocationsC));
+       sortResults.add(sortBenchmark.measureRuntime("C", "Quick Sort", quickSorter, candidateLocationsC));
+       sortResults.add(sortBenchmark.measureRuntime("C", "Merge Sort", mergeSorter, candidateLocationsC));
     }
 
     public void validateTopTenConsistency() {

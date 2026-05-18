@@ -10,7 +10,14 @@ import model.CandidateLocation;
  */
 public class SortBenchmark {
     public SortResult measureRuntime(String datasetName, String algorithmName, Sorter sorter, List<CandidateLocation> input) {
+        int warmUpRuns = 5;
         int repetitions = 3;
+
+        for (int i = 0; i < warmUpRuns; i++) {
+            List<CandidateLocation> warmUpCopy = new ArrayList<>(input);
+            sorter.sort(warmUpCopy);
+        }
+
         Long totalRuntime = 0L;
         List<CandidateLocation> finalSortedLocations = null;
         List<CandidateLocation> finalTopTen = null;

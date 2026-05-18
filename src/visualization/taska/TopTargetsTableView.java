@@ -28,8 +28,8 @@ public class TopTargetsTableView extends VBox {
         table = new TableView<>();
         table.getStyleClass().add("taska-table");
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.setPrefHeight(150);
-        table.setMaxHeight(150);
+        table.setPrefHeight(146);
+        table.setMaxHeight(146);
 
         TableColumn<RowModel, Number> rank = new TableColumn<>("Rank");
         rank.setCellValueFactory(cell -> cell.getValue().rankProperty());

@@ -1,33 +1,46 @@
 package model;
 
+import java.util.Objects;
+
 /**
  * Represents a weighted edge between two locations.
  */
 public class Edge {
-    private String from;
-    private String to;
+    private int from;
+    private int to;
     private double weight;
 
     public Edge() {
-        // TODO: Initialize edge fields.
     }
 
-    public Edge(String from, String to, double weight) {
-        // TODO: Initialize edge fields with input values.
+    public Edge(int from, int to, double weight) {
+        this.from = from;
+        this.to = to;
+        this.weight = weight;
     }
 
-    public String getFrom() {
-        // TODO: Return source location id.
-        return null;
+    public int getFrom() {
+        return this.from;
     }
 
-    public String getTo() {
-        // TODO: Return destination location id.
-        return null;
+    public int getTo() {
+        return this.to;
     }
 
     public double getWeight() {
-        // TODO: Return edge weight.
-        return 0;
+        return this.weight;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Edge)) return false;
+        Edge other = (Edge) obj;
+        return from == other.from && to == other.to && Double.compare(weight, other.weight) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(from, to, weight);
     }
 }

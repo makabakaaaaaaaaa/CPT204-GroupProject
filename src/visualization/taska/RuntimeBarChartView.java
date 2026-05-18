@@ -23,10 +23,12 @@ public class RuntimeBarChartView extends VBox {
     private static final double MAX_BAR_WIDTH = 260;
 
     private final Map<String, RuntimeRow> rows;
+    private final Label lastRunLabel;
 
     public RuntimeBarChartView() {
         setSpacing(12);
         getStyleClass().addAll("card", "chart-card");
+        setPrefHeight(162);
         setMaxHeight(Region.USE_PREF_SIZE);
 
         Label title = new Label("Runtime Comparison");
@@ -34,7 +36,11 @@ public class RuntimeBarChartView extends VBox {
 
         Label subtitle = new Label("(nanoseconds)");
         subtitle.getStyleClass().add("summary-subtitle");
-        HBox titleRow = new HBox(8, title, subtitle);
+        lastRunLabel = new Label("Last run: -");
+        lastRunLabel.getStyleClass().add("summary-subtitle");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox titleRow = new HBox(8, title, subtitle, spacer, lastRunLabel);
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         rows = new LinkedHashMap<>();
@@ -42,13 +48,14 @@ public class RuntimeBarChartView extends VBox {
         rows.put("Quick Sort", new RuntimeRow("Quick Sort", "runtime-bar-blue"));
         rows.put("Merge Sort", new RuntimeRow("Merge Sort", "runtime-bar-purple"));
 
-        VBox rowContainer = new VBox(10);
+        VBox rowContainer = new VBox(13);
         rowContainer.getChildren().addAll(rows.values());
 
-        Label legend = new Label("* Shortest runtime (best performance)");
-        legend.getStyleClass().add("summary-subtitle");
+        getChildren().addAll(titleRow, rowContainer);
+    }
 
-        getChildren().addAll(titleRow, rowContainer, legend);
+    public void setLastRunText(String text) {
+        lastRunLabel.setText(text);
     }
 
     public void updateData(Map<String, Long> runtimeData) {
@@ -96,20 +103,21 @@ public class RuntimeBarChartView extends VBox {
 
             name = new Label(algorithm);
             name.setMinWidth(95);
+            name.getStyleClass().add("summary-title");
 
             bar = new Region();
-            bar.setPrefHeight(14);
-            bar.setMinHeight(14);
-            bar.setMaxHeight(14);
+            bar.setPrefHeight(17);
+            bar.setMinHeight(17);
+            bar.setMaxHeight(17);
             bar.setPrefWidth(8);
             bar.getStyleClass().add(barClass);
 
             HBox barBox = new HBox();
             barBox.setAlignment(Pos.CENTER_LEFT);
             barBox.getStyleClass().add("runtime-track");
-            barBox.setPrefHeight(14);
-            barBox.setMinHeight(14);
-            barBox.setMaxHeight(14);
+            barBox.setPrefHeight(17);
+            barBox.setMinHeight(17);
+            barBox.setMaxHeight(17);
             HBox.setHgrow(barBox, Priority.ALWAYS);
             barBox.getChildren().add(bar);
 

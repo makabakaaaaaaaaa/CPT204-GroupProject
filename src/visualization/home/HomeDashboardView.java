@@ -19,6 +19,7 @@ import visualization.common.AnimationUtils;
 import visualization.common.VisualizationConfig;
 import visualization.taska.TaskADashboardView;
 import visualization.taska.TaskAResultAdapter;
+import visualization.taskb.TaskBDashboardView;
 
 /**
  * Home dashboard with sidebar navigation and module cards.
@@ -27,7 +28,6 @@ public class HomeDashboardView extends BorderPane {
     private final Button homeButton;
     private final Button taskAButton;
     private final Button taskBButton;
-    private final Button aboutButton;
 
     private final StackPane mainContentHost;
     private final TaskAResultAdapter taskAResultAdapter;
@@ -37,7 +37,6 @@ public class HomeDashboardView extends BorderPane {
         homeButton = createSidebarButton("Home");
         taskAButton = createSidebarButton("Task A Sorting");
         taskBButton = createSidebarButton("Task B Paths");
-        aboutButton = createSidebarButton("About");
 
         VBox sidebar = buildSidebar();
         mainContentHost = new StackPane();
@@ -48,8 +47,7 @@ public class HomeDashboardView extends BorderPane {
 
         homeButton.setOnAction(event -> showHomePage());
         taskAButton.setOnAction(event -> openTaskA());
-        taskBButton.setOnAction(event -> showTaskBPlaceholder());
-        aboutButton.setOnAction(event -> showAboutPlaceholder());
+        taskBButton.setOnAction(event -> openTaskB());
 
         showHomePage();
     }
@@ -66,7 +64,7 @@ public class HomeDashboardView extends BorderPane {
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        sidebar.getChildren().addAll(brand, homeButton, taskAButton, taskBButton, aboutButton, spacer);
+        sidebar.getChildren().addAll(brand, homeButton, taskAButton, taskBButton, spacer);
         return sidebar;
     }
 
@@ -78,7 +76,7 @@ public class HomeDashboardView extends BorderPane {
     }
 
     private void setSelectedNav(Button selected) {
-        for (Button button : List.of(homeButton, taskAButton, taskBButton, aboutButton)) {
+        for (Button button : List.of(homeButton, taskAButton, taskBButton)) {
             button.getStyleClass().remove("sidebar-item-selected");
         }
         selected.getStyleClass().add("sidebar-item-selected");
@@ -169,7 +167,7 @@ public class HomeDashboardView extends BorderPane {
                 "Completed",
                 true,
                 "Open Task B",
-                this::showTaskBPlaceholder
+                this::openTaskB
         );
 
         HBox.setHgrow(taskACard, Priority.ALWAYS);
@@ -216,37 +214,11 @@ public class HomeDashboardView extends BorderPane {
         AnimationUtils.fadeIn(taskAView);
     }
 
-    private void showTaskBPlaceholder() {
+    private void openTaskB() {
         setSelectedNav(taskBButton);
-
-        VBox card = new VBox(10);
-        card.getStyleClass().add("card");
-
-        Label title = new Label("Task B - Shortest Path Analysis");
-        title.getStyleClass().add("page-title");
-
-        Label text = new Label("Task B visualization will be implemented by the Task B developer.");
-        text.getStyleClass().add("page-subtitle");
-
-        card.getChildren().addAll(title, text);
-        mainContentHost.getChildren().setAll(card);
-        AnimationUtils.fadeIn(card);
+        TaskBDashboardView taskBView = new TaskBDashboardView();
+        mainContentHost.getChildren().setAll(taskBView);
+        AnimationUtils.fadeIn(taskBView);
     }
 
-    private void showAboutPlaceholder() {
-        setSelectedNav(aboutButton);
-
-        VBox card = new VBox(10);
-        card.getStyleClass().add("card");
-
-        Label title = new Label("About");
-        title.getStyleClass().add("page-title");
-
-        Label text = new Label("Visualization layer for Task A sorting evaluation and future Task B integration.");
-        text.getStyleClass().add("page-subtitle");
-
-        card.getChildren().addAll(title, text);
-        mainContentHost.getChildren().setAll(card);
-        AnimationUtils.fadeIn(card);
-    }
 }
