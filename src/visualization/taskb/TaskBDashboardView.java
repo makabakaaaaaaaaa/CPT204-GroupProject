@@ -18,11 +18,6 @@ public class TaskBDashboardView extends BorderPane {
     private final TaskBResultAdapter adapter;
     private final ComboBox<String> caseSelector;
 
-    private final Label selectedCaseValue;
-    private final Label startEndValue;
-    private final Label totalCostValue;
-    private final Label waypointValue;
-
     private final RouteVisualizationView routeVisualizationView;
     private final RouteResultTableView routeResultTableView;
     private final PathComparisonChartView pathComparisonChartView;
@@ -34,7 +29,7 @@ public class TaskBDashboardView extends BorderPane {
         getStyleClass().addAll("root-dark", "content-root", "taskb-page");
         setPadding(new Insets(34, 36, 24, 36));
 
-        VBox page = new VBox(20);
+        VBox page = new VBox(24);
 
         HBox header = new HBox(14);
         header.setAlignment(Pos.CENTER_LEFT);
@@ -67,29 +62,6 @@ public class TaskBDashboardView extends BorderPane {
 
         controls.getChildren().addAll(caseLabel, caseSelector, runButton, hint);
 
-        HBox summaryRow = new HBox(18);
-        VBox selectedCaseCard = summaryCard("Selected Case", "summary-accent-blue");
-        selectedCaseValue = valueLabel();
-        selectedCaseCard.getChildren().add(selectedCaseValue);
-
-        VBox startEndCard = summaryCard("Start / End", "summary-accent-green");
-        startEndValue = valueLabel();
-        startEndCard.getChildren().add(startEndValue);
-
-        VBox totalCostCard = summaryCard("Total Cost", "summary-accent-green");
-        totalCostValue = valueLabel();
-        totalCostCard.getChildren().add(totalCostValue);
-
-        VBox waypointCard = summaryCard("Waypoints", "summary-accent-purple");
-        waypointValue = valueLabel();
-        waypointCard.getChildren().add(waypointValue);
-
-        summaryRow.getChildren().addAll(selectedCaseCard, startEndCard, totalCostCard, waypointCard);
-        HBox.setHgrow(selectedCaseCard, Priority.ALWAYS);
-        HBox.setHgrow(startEndCard, Priority.ALWAYS);
-        HBox.setHgrow(totalCostCard, Priority.ALWAYS);
-        HBox.setHgrow(waypointCard, Priority.ALWAYS);
-
         routeVisualizationView = new RouteVisualizationView();
         routeResultTableView = new RouteResultTableView();
         routeVisualizationView.setMinWidth(0);
@@ -106,39 +78,15 @@ public class TaskBDashboardView extends BorderPane {
         HBox.setHgrow(pathComparisonChartView, Priority.ALWAYS);
         HBox.setHgrow(caseSummaryTableView, Priority.ALWAYS);
 
-        page.getChildren().addAll(header, controls, summaryRow, middleRow, bottomRow);
+        page.getChildren().addAll(header, controls, middleRow, bottomRow);
         setCenter(page);
 
         caseSelector.setOnAction(event -> refreshCase());
         refreshCase();
     }
 
-    private VBox summaryCard(String titleText, String accentClass) {
-        VBox card = new VBox(8);
-        card.getStyleClass().addAll("card", "summary-card", accentClass);
-        card.setPadding(new Insets(20));
-        card.setMinHeight(100);
-
-        Label title = new Label(titleText);
-        title.getStyleClass().add("summary-title");
-        card.getChildren().add(title);
-
-        return card;
-    }
-
-    private Label valueLabel() {
-        Label label = new Label("-");
-        label.getStyleClass().add("summary-value");
-        return label;
-    }
-
     private void refreshCase() {
         TaskBResultAdapter.RouteCase routeCase = adapter.getCaseByName(caseSelector.getValue());
-
-        selectedCaseValue.setText(routeCase.caseLabel());
-        startEndValue.setText(routeCase.startId() + " -> " + routeCase.endId());
-        totalCostValue.setText(routeCase.totalCostText());
-        waypointValue.setText(routeCase.waypoints().isEmpty() ? "-" : String.join(", ", routeCase.waypoints()));
 
         routeVisualizationView.update(routeCase);
         routeResultTableView.update(routeCase);

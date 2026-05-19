@@ -39,6 +39,7 @@ public class RouteVisualizationView extends VBox {
         getStyleClass().addAll("card", "taskb-route-card");
         setSpacing(12);
         setMinWidth(0);
+        attachSelfClip();
 
         Label title = new Label("Route Visualization");
         title.getStyleClass().add("page-subtitle");
@@ -57,6 +58,13 @@ public class RouteVisualizationView extends VBox {
         canvas.widthProperty().addListener((obs, oldV, newV) -> redraw());
 
         getChildren().addAll(title, canvas, legend());
+    }
+
+    private void attachSelfClip() {
+        Rectangle selfClip = new Rectangle();
+        selfClip.widthProperty().bind(widthProperty());
+        selfClip.heightProperty().bind(heightProperty());
+        setClip(selfClip);
     }
 
     public void update(TaskBResultAdapter.RouteCase routeCase) {

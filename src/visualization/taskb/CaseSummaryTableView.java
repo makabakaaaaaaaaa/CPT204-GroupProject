@@ -7,6 +7,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 
 /**
  * Case summary table under the comparison chart.
@@ -17,6 +18,10 @@ public class CaseSummaryTableView extends VBox {
     public CaseSummaryTableView() {
         getStyleClass().addAll("card", "taskb-result-card");
         setSpacing(10);
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(widthProperty());
+        clip.heightProperty().bind(heightProperty());
+        setClip(clip);
 
         Label title = new Label("Case Summary");
         title.getStyleClass().add("page-subtitle");
@@ -42,6 +47,7 @@ public class CaseSummaryTableView extends VBox {
 
         table.getColumns().addAll(caseCol, nodesCol, costCol, waypointCol);
         table.setPrefHeight(220);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         getChildren().addAll(title, table);
         VBox.setVgrow(table, Priority.ALWAYS);

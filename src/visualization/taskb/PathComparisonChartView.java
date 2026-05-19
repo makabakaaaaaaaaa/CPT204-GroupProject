@@ -7,6 +7,7 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 
 import java.util.Map;
 
@@ -19,6 +20,10 @@ public class PathComparisonChartView extends VBox {
     public PathComparisonChartView() {
         getStyleClass().addAll("card", "overview-card", "chart-card");
         setSpacing(10);
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(widthProperty());
+        clip.heightProperty().bind(heightProperty());
+        setClip(clip);
 
         Label title = new Label("Path Comparison Across Cases (Total Cost)");
         title.getStyleClass().add("page-subtitle");

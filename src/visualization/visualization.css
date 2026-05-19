@@ -667,6 +667,7 @@
 
 .taskb-page .taskb-result-card {
   -fx-min-height: 230;
+  -fx-padding: 14;
 }
 
 .taskb-page .taskb-node {
@@ -703,4 +704,37 @@
 .taskb-page .taskb-cost-value {
   -fx-font-size: 18px;
   -fx-font-weight: 800;
+}
+
+.taskb-page .taskb-result-title {
+  -fx-text-fill: #0a2058;
+  -fx-font-size: 22px;
+  -fx-font-weight: 800;
+}
+
+.taskb-page .taskb-result-divider {
+  -fx-background-color: #d8dfec;
+}
+
+.taskb-page .taskb-result-columns {
+  -fx-alignment: TOP_LEFT;
+}
+
+.taskb-page .taskb-result-subcard {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #dce4f0;
+  -fx-border-radius: 14;
+  -fx-background-radius: 14;
+  -fx-padding: 14 16 12 16;
+  -fx-min-height: 210;
+}
+
+.taskb-page .taskb-result-half {
+  -fx-padding: 2 0 0 0;
+}
+
+.taskb-page .taskb-result-key {
+  -fx-text-fill: #475569;
+  -fx-font-size: 13px;
+  -fx-font-weight: 400;
 }
