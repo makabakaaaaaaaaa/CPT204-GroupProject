@@ -111,7 +111,7 @@ src/
   graph/
     WeightedGraph.java
     DijkstraSolver.java
-    NodeDistance.java
+    .java
   visualization/
     common/
     home/

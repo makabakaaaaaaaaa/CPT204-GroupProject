@@ -1,6 +1,8 @@
 package visualization.taskb;
 
+import graph.AStarSolver;
 import graph.DijkstraSolver;
+import graph.IdaStarSolver;
 import graph.WeightedGraph;
 import io.GraphDataLoader;
 import io.SelectedTargetReader;
@@ -21,10 +23,17 @@ import java.util.Map;
  * Adapter that computes and provides Task B route data for JavaFX views.
  */
 public class TaskBResultAdapter {
+    private static final int SUMMARY_AVG_RUNS = 20;
+
     private final List<RouteCase> routeCases;
+    private final Map<String, Map<String, Long>> runtimeComparisonData;
+    private final Map<String, Map<String, Long>> summaryAverageRuntimeData;
 
     public TaskBResultAdapter() {
         this.routeCases = buildCases();
+        this.runtimeComparisonData = new LinkedHashMap<>();
+        this.summaryAverageRuntimeData = buildAverageRuntimeData(SUMMARY_AVG_RUNS);
+        rerunRuntimeMeasurements();
     }
 
     public List<String> getCaseNames() {
@@ -47,22 +56,51 @@ public class TaskBResultAdapter {
     public ObservableList<CaseSummaryRow> getSummaryRows() {
         ObservableList<CaseSummaryRow> rows = FXCollections.observableArrayList();
         for (RouteCase routeCase : routeCases) {
+            Map<String, Long> runtimeMap = summaryAverageRuntimeData.getOrDefault(routeCase.caseName(), Map.of());
             rows.add(new CaseSummaryRow(
-                    routeCase.caseLabel(),
+                    routeCase.caseName().replace("Case ", ""),
                     routeCase.pathNodes().size(),
                     routeCase.totalCost(),
-                    routeCase.waypoints().isEmpty() ? "-" : String.join(", ", routeCase.waypoints())
+                    formatRuntimeMs(runtimeMap.getOrDefault("Dijkstra", 0L)),
+                    formatRuntimeMs(runtimeMap.getOrDefault("A*", 0L)),
+                    formatRuntimeMs(runtimeMap.getOrDefault("IDA*", 0L))
             ));
         }
         return rows;
     }
 
-    public Map<String, Double> getComparisonData() {
-        Map<String, Double> map = new LinkedHashMap<>();
-        for (RouteCase routeCase : routeCases) {
-            map.put(routeCase.caseName(), routeCase.totalCost());
+    public Map<String, Long> getRuntimeComparisonDataForCase(String caseName) {
+        return runtimeComparisonData.getOrDefault(caseName, Map.of());
+    }
+
+    public void rerunRuntimeMeasurements() {
+        runtimeComparisonData.clear();
+        runtimeComparisonData.putAll(buildRuntimeComparisonData());
+    }
+
+    private Map<String, Map<String, Long>> buildAverageRuntimeData(int runs) {
+        int safeRuns = Math.max(1, runs);
+        Map<String, Map<String, Long>> sums = new LinkedHashMap<>();
+        for (int i = 0; i < safeRuns; i++) {
+            Map<String, Map<String, Long>> once = buildRuntimeComparisonData();
+            for (Map.Entry<String, Map<String, Long>> caseEntry : once.entrySet()) {
+                String caseName = caseEntry.getKey();
+                Map<String, Long> caseSums = sums.computeIfAbsent(caseName, ignored -> new LinkedHashMap<>());
+                for (Map.Entry<String, Long> algEntry : caseEntry.getValue().entrySet()) {
+                    caseSums.merge(algEntry.getKey(), algEntry.getValue(), Long::sum);
+                }
+            }
         }
-        return map;
+
+        Map<String, Map<String, Long>> averages = new LinkedHashMap<>();
+        for (Map.Entry<String, Map<String, Long>> caseEntry : sums.entrySet()) {
+            Map<String, Long> caseAvg = new LinkedHashMap<>();
+            for (Map.Entry<String, Long> algEntry : caseEntry.getValue().entrySet()) {
+                caseAvg.put(algEntry.getKey(), algEntry.getValue() / safeRuns);
+            }
+            averages.put(caseEntry.getKey(), caseAvg);
+        }
+        return averages;
     }
 
     private List<RouteCase> buildCases() {
@@ -85,16 +123,92 @@ public class TaskBResultAdapter {
         }
         DijkstraSolver solver = new DijkstraSolver(graph);
 
+        List<CaseSpec> caseSpecs = buildCaseSpecs(targets);
+        List<RouteCase> cases = new ArrayList<>();
+        for (CaseSpec spec : caseSpecs) {
+            cases.add(buildCase(spec.caseName(), spec.caseLabel(), nodeToIndex, indexToNode, solver,
+                    spec.startId(), spec.waypointIds(), spec.endId()));
+        }
+        return cases;
+    }
+
+    private Map<String, Map<String, Long>> buildRuntimeComparisonData() {
+        SelectedTargetReader targetReader = new SelectedTargetReader();
+        List<CandidateLocation> targets = targetReader.readSelectedTargets("output/selected_targets.csv");
+
+        GraphDataLoader loader = new GraphDataLoader();
+        List<Edge> edges = loader.readPaths("src/data/paths.csv");
+        Map<String, Integer> nodeToIndex = loader.getNodeToIndex();
+        List<String> indexToNodeList = loader.getIndexToNode();
+
+        WeightedGraph graph = new WeightedGraph(indexToNodeList.size());
+        for (Edge edge : edges) {
+            graph.addUndirectedEdge(edge.getFrom(), edge.getTo(), edge.getWeight());
+        }
+
+        DijkstraSolver dijkstraSolver = new DijkstraSolver(graph);
+        AStarSolver aStarSolver = new AStarSolver(graph);
+        IdaStarSolver idaStarSolver = new IdaStarSolver(graph);
+
+        List<CaseSpec> caseSpecs = buildCaseSpecs(targets);
+        Map<String, Map<String, Long>> result = new LinkedHashMap<>();
+        for (CaseSpec spec : caseSpecs) {
+            int start = nodeToIndex.get(spec.startId());
+            int end = nodeToIndex.get(spec.endId());
+            List<Integer> waypointIndices = new ArrayList<>();
+            for (String waypointId : spec.waypointIds()) {
+                waypointIndices.add(nodeToIndex.get(waypointId));
+            }
+
+            Map<String, Long> perAlgorithm = new LinkedHashMap<>();
+            perAlgorithm.put("Dijkstra", measureRuntime(() -> {
+                if (waypointIndices.isEmpty()) {
+                    dijkstraSolver.findShortestPath(start, end);
+                } else {
+                    dijkstraSolver.findShortestPathThroughWaypoints(start, waypointIndices, end);
+                }
+            }));
+            perAlgorithm.put("A*", measureRuntime(() -> {
+                if (waypointIndices.isEmpty()) {
+                    aStarSolver.findShortestPath(start, end);
+                } else {
+                    aStarSolver.findShortestPathThroughWaypoints(start, waypointIndices, end);
+                }
+            }));
+            perAlgorithm.put("IDA*", measureRuntime(() -> {
+                if (waypointIndices.isEmpty()) {
+                    idaStarSolver.findShortestPath(start, end);
+                } else {
+                    idaStarSolver.findShortestPathThroughWaypoints(start, waypointIndices, end);
+                }
+            }));
+
+            result.put(spec.caseName(), perAlgorithm);
+        }
+        return result;
+    }
+
+    private List<CaseSpec> buildCaseSpecs(List<CandidateLocation> targets) {
         return List.of(
-                buildCase("Case 1", "A1 -> A1", nodeToIndex, indexToNode, solver,
-                        targets.get(0).getLocationId(), List.of(), targets.get(0).getLocationId()),
-                buildCase("Case 2", "A1 -> A10", nodeToIndex, indexToNode, solver,
-                        targets.get(0).getLocationId(), List.of(), targets.get(9).getLocationId()),
-                buildCase("Case 3", "A1 -> B1 via B5", nodeToIndex, indexToNode, solver,
-                        targets.get(0).getLocationId(), List.of(targets.get(14).getLocationId()), targets.get(10).getLocationId()),
-                buildCase("Case 4", "A1 -> C1 via B5 & C5", nodeToIndex, indexToNode, solver,
-                        targets.get(0).getLocationId(), List.of(targets.get(14).getLocationId(), targets.get(24).getLocationId()), targets.get(20).getLocationId())
+                new CaseSpec("Case 1", "A1 -> A1", targets.get(0).getLocationId(), List.of(), targets.get(0).getLocationId()),
+                new CaseSpec("Case 2", "A1 -> A10", targets.get(0).getLocationId(), List.of(), targets.get(9).getLocationId()),
+                new CaseSpec("Case 3", "A1 -> B1 via B5", targets.get(0).getLocationId(),
+                        List.of(targets.get(14).getLocationId()), targets.get(10).getLocationId()),
+                new CaseSpec("Case 4", "A1 -> C1 via B5 & C5", targets.get(0).getLocationId(),
+                        List.of(targets.get(14).getLocationId(), targets.get(24).getLocationId()), targets.get(20).getLocationId())
         );
+    }
+
+    private long measureRuntime(Runnable runnable) {
+        long startTime = System.nanoTime();
+        runnable.run();
+        long endTime = System.nanoTime();
+        return endTime - startTime;
+    }
+
+    private String formatRuntimeMs(long runtimeNs) {
+        double runtimeMs = runtimeNs / 1_000_000.0;
+        return String.format(Locale.US, "%.3f ms", runtimeMs);
     }
 
     private RouteCase buildCase(String caseName,
@@ -187,20 +301,29 @@ public class TaskBResultAdapter {
     }
 
     public static class CaseSummaryRow {
-        private final String caseLabel;
+        private final String caseNumber;
         private final int nodes;
         private final double totalCost;
-        private final String waypoint;
+        private final String dijkstraRuntime;
+        private final String aStarRuntime;
+        private final String idaStarRuntime;
 
-        public CaseSummaryRow(String caseLabel, int nodes, double totalCost, String waypoint) {
-            this.caseLabel = caseLabel;
+        public CaseSummaryRow(String caseNumber,
+                              int nodes,
+                              double totalCost,
+                              String dijkstraRuntime,
+                              String aStarRuntime,
+                              String idaStarRuntime) {
+            this.caseNumber = caseNumber;
             this.nodes = nodes;
             this.totalCost = totalCost;
-            this.waypoint = waypoint;
+            this.dijkstraRuntime = dijkstraRuntime;
+            this.aStarRuntime = aStarRuntime;
+            this.idaStarRuntime = idaStarRuntime;
         }
 
-        public String getCaseLabel() {
-            return caseLabel;
+        public String getCaseNumber() {
+            return caseNumber;
         }
 
         public int getNodes() {
@@ -211,8 +334,25 @@ public class TaskBResultAdapter {
             return totalCost;
         }
 
-        public String getWaypoint() {
-            return waypoint;
+        public String getDijkstraRuntime() {
+            return dijkstraRuntime;
         }
+
+        public String getAStarRuntime() {
+            return aStarRuntime;
+        }
+
+        public String getIdaStarRuntime() {
+            return idaStarRuntime;
+        }
+    }
+
+    private record CaseSpec(
+            String caseName,
+            String caseLabel,
+            String startId,
+            List<String> waypointIds,
+            String endId
+    ) {
     }
 }

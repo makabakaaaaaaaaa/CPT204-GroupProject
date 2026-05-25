@@ -1,7 +1,5 @@
 package app;
 
-import model.CandidateLocation;
-
 /**
  * Entry point that runs Task A and Task B workflows.
  */

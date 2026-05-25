@@ -25,13 +25,14 @@ public class CaseSummaryTableView extends VBox {
 
         Label title = new Label("Case Summary");
         title.getStyleClass().add("page-subtitle");
+        title.setStyle("-fx-font-weight: 700;");
 
         table = new TableView<>();
         table.getStyleClass().add("taska-table");
 
         TableColumn<TaskBResultAdapter.CaseSummaryRow, String> caseCol = new TableColumn<>("Case");
-        caseCol.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getCaseLabel()));
-        caseCol.setPrefWidth(220);
+        caseCol.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getCaseNumber()));
+        caseCol.setPrefWidth(70);
 
         TableColumn<TaskBResultAdapter.CaseSummaryRow, Number> nodesCol = new TableColumn<>("Nodes");
         nodesCol.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue().getNodes()));
@@ -41,11 +42,19 @@ public class CaseSummaryTableView extends VBox {
         costCol.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue().getTotalCost()));
         costCol.setPrefWidth(120);
 
-        TableColumn<TaskBResultAdapter.CaseSummaryRow, String> waypointCol = new TableColumn<>("Waypoints");
-        waypointCol.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getWaypoint()));
-        waypointCol.setPrefWidth(120);
+        TableColumn<TaskBResultAdapter.CaseSummaryRow, String> dijkstraCol = new TableColumn<>("Dijkstra Runtime");
+        dijkstraCol.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getDijkstraRuntime()));
+        dijkstraCol.setPrefWidth(150);
 
-        table.getColumns().addAll(caseCol, nodesCol, costCol, waypointCol);
+        TableColumn<TaskBResultAdapter.CaseSummaryRow, String> aStarCol = new TableColumn<>("A* Runtime");
+        aStarCol.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getAStarRuntime()));
+        aStarCol.setPrefWidth(120);
+
+        TableColumn<TaskBResultAdapter.CaseSummaryRow, String> idaStarCol = new TableColumn<>("IDA* Runtime");
+        idaStarCol.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getIdaStarRuntime()));
+        idaStarCol.setPrefWidth(120);
+
+        table.getColumns().addAll(caseCol, nodesCol, costCol, dijkstraCol, aStarCol, idaStarCol);
         table.setPrefHeight(220);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 

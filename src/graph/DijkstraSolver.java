@@ -18,6 +18,10 @@ public class DijkstraSolver {
     }
 
     public PathResult findShortestPath(int start, int end) {
+        if (!graph.containsLocation(start) || !graph.containsLocation(end)) {
+            return new PathResult(start, end, Collections.emptyList(), Collections.emptyList(), Double.POSITIVE_INFINITY);
+        }
+
         int n = graph.getSize();
         double[] cost = new double[n];
         int[] parent = new int[n];
@@ -75,7 +79,9 @@ public class DijkstraSolver {
     }
 
     public PathResult findShortestPathThroughWaypoints(int start, List<Integer> waypoints, int end) {
-        // TODO: Find shortest path from start to end through required waypoints.
+        if (waypoints == null) {
+            waypoints = Collections.emptyList();
+        }
         List<Integer> fullPath = new ArrayList<>();
         double totalCost = 0;
 

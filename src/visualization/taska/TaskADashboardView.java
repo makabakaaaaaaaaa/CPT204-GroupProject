@@ -1,6 +1,5 @@
 package visualization.taska;
 
-import java.text.NumberFormat;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
@@ -8,7 +7,6 @@ import java.util.Map;
 import java.util.List;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -138,15 +136,10 @@ public class TaskADashboardView extends BorderPane {
             Map<String, Map<String, Long>> allRuntimeData = runAllDatasetsBenchmark();
             Map<String, Long> runtimeData = allRuntimeData.getOrDefault(dataset, Map.of());
 
-            List<CandidateLocation> selectedTopTen = computeTopTenWithQuickSorter(dataset);
-
             runtimeBarChartView.updateData(runtimeData);
             runtimeBarChartView.setLastRunText("Last run: " + LocalTime.now().format(TIME_FORMATTER));
-            topTargetsTableView.updateRows(toTargetRows(selectedTopTen));
-            runtimeOverviewView.update(allRuntimeData);
 
-            AnimationUtils.fadeIn(chartAndTableRow);
-            AnimationUtils.fadeIn(runtimeOverviewView);
+            AnimationUtils.fadeIn(runtimeBarChartView);
         } finally {
             runBenchmarkButton.setText("Run Benchmark");
             runBenchmarkButton.setDisable(false);
@@ -169,13 +162,6 @@ public class TaskADashboardView extends BorderPane {
             results.put(dataset, runtimeData);
         }
         return results;
-    }
-
-    private List<CandidateLocation> computeTopTenWithQuickSorter(String dataset) {
-        List<CandidateLocation> source = loadDataset(dataset);
-        SortBenchmark benchmark = new SortBenchmark();
-        SortResult quick = benchmark.measureRuntime(datasetCode(dataset), "Quick Sort", new QuickSorter(), source);
-        return quick.getTopTenLocations();
     }
 
     private List<CandidateLocation> loadDataset(String dataset) {
@@ -203,15 +189,4 @@ public class TaskADashboardView extends BorderPane {
         }
     }
 
-    private ObservableList<TaskAResultAdapter.TargetRow> toTargetRows(List<CandidateLocation> topTen) {
-        ObservableList<TaskAResultAdapter.TargetRow> rows = FXCollections.observableArrayList();
-        if (topTen == null) {
-            return rows;
-        }
-        for (int i = 0; i < topTen.size(); i++) {
-            CandidateLocation item = topTen.get(i);
-            rows.add(new TaskAResultAdapter.TargetRow(i + 1, item.getLocationId(), item.getPriorityScore()));
-        }
-        return rows;
-    }
 }

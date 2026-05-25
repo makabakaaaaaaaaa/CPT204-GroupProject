@@ -4,6 +4,8 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -17,10 +19,10 @@ import java.util.List;
  * Route visualization using explicit node and line drawing.
  */
 public class RouteVisualizationView extends VBox {
-    private static final double PANE_HEIGHT = 260;
+    private static final double PANE_HEIGHT = 200;
     private static final double SIDE_PADDING = 34;
     private static final double TOP_PADDING = 14;
-    private static final double BOTTOM_PADDING = 46;
+    private static final double BOTTOM_PADDING = 36;
     private static final double BASE_GAP_X = 94;
     private static final double BASE_GAP_Y = 58;
     private static final double BASE_RADIUS = 11;
@@ -29,7 +31,7 @@ public class RouteVisualizationView extends VBox {
     private static final double LABEL_OFFSET = 14;
     private static final double LABEL_HEIGHT = 13;
     private static final double BASE_LABEL_WIDTH = 42;
-    private static final double UPWARD_BIAS = 18;
+    private static final double UPWARD_BIAS = 16;
 
     private final Pane canvas;
     private final Rectangle clipRect;
@@ -37,12 +39,17 @@ public class RouteVisualizationView extends VBox {
 
     public RouteVisualizationView() {
         getStyleClass().addAll("card", "taskb-route-card");
-        setSpacing(12);
-        setMinWidth(0);
+        setSpacing(10);
         attachSelfClip();
 
         Label title = new Label("Route Visualization");
         title.getStyleClass().add("page-subtitle");
+        title.setStyle("-fx-font-weight: 700;");
+        HBox titleRow = new HBox(14);
+        titleRow.setAlignment(Pos.CENTER_LEFT);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        titleRow.getChildren().addAll(title, spacer, legend());
 
         canvas = new Pane();
         canvas.setPrefHeight(PANE_HEIGHT);
@@ -57,7 +64,10 @@ public class RouteVisualizationView extends VBox {
 
         canvas.widthProperty().addListener((obs, oldV, newV) -> redraw());
 
-        getChildren().addAll(title, canvas, legend());
+        Label pathHint = new Label("Same case: Dijkstra / A* / IDA* produce the same node order and route.");
+        pathHint.getStyleClass().add("summary-subtitle");
+        pathHint.setTranslateY(-4);
+        getChildren().addAll(titleRow, canvas, pathHint);
     }
 
     private void attachSelfClip() {
@@ -216,7 +226,7 @@ public class RouteVisualizationView extends VBox {
     private HBox legend() {
         HBox legend = new HBox(18);
         legend.setAlignment(Pos.CENTER_LEFT);
-        legend.getStyleClass().add("hint-bar");
+        legend.setTranslateY(0);
 
         legend.getChildren().addAll(
                 legendItem("#45c16f", "Start"),

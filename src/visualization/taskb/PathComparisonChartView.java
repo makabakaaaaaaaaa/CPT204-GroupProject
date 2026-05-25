@@ -12,9 +12,10 @@ import javafx.scene.shape.Rectangle;
 import java.util.Map;
 
 /**
- * Bar chart for case cost comparison.
+ * Bar chart for runtime comparison between algorithms for one selected case.
  */
 public class PathComparisonChartView extends VBox {
+    private final Label title;
     private final XYChart.Series<String, Number> series;
 
     public PathComparisonChartView() {
@@ -25,12 +26,13 @@ public class PathComparisonChartView extends VBox {
         clip.heightProperty().bind(heightProperty());
         setClip(clip);
 
-        Label title = new Label("Path Comparison Across Cases (Total Cost)");
+        title = new Label("Runtime Comparison (Case 1)");
         title.getStyleClass().add("page-subtitle");
+        title.setStyle("-fx-font-weight: 700;");
 
         CategoryAxis xAxis = new CategoryAxis();
         NumberAxis yAxis = new NumberAxis();
-        yAxis.setLabel("Total Cost");
+        yAxis.setLabel("Runtime (ms)");
 
         BarChart<String, Number> chart = new BarChart<>(xAxis, yAxis);
         chart.setLegendVisible(false);
@@ -46,10 +48,12 @@ public class PathComparisonChartView extends VBox {
         VBox.setVgrow(chart, Priority.ALWAYS);
     }
 
-    public void update(Map<String, Double> data) {
+    public void update(String caseName, Map<String, Long> data) {
+        title.setText("Runtime Comparison (" + caseName + ")");
         series.getData().clear();
-        for (Map.Entry<String, Double> entry : data.entrySet()) {
-            series.getData().add(new XYChart.Data<>(entry.getKey(), entry.getValue()));
+        for (Map.Entry<String, Long> entry : data.entrySet()) {
+            double runtimeMs = entry.getValue() / 1_000_000.0;
+            series.getData().add(new XYChart.Data<>(entry.getKey(), runtimeMs));
         }
     }
 }

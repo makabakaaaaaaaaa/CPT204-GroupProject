@@ -3,13 +3,14 @@ package visualization.taskb;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
  * Table card for route details.
  */
 public class RouteResultTableView extends VBox {
+    private static final double PREF_CARD_HEIGHT = 360;
+
     private final Label fromValue;
     private final Label toValue;
     private final Label viaValue;
@@ -18,15 +19,12 @@ public class RouteResultTableView extends VBox {
 
     public RouteResultTableView() {
         getStyleClass().addAll("card", "taskb-result-card");
-        setSpacing(12);
+        setSpacing(10);
+        setPrefHeight(PREF_CARD_HEIGHT);
 
         Label title = new Label("Route Result Table");
-        title.getStyleClass().add("taskb-result-title");
-
-        Region divider = new Region();
-        divider.getStyleClass().add("taskb-result-divider");
-        divider.setMinHeight(2);
-        divider.setPrefHeight(2);
+        title.getStyleClass().add("page-subtitle");
+        title.setStyle("-fx-font-weight: 700;");
 
         fromValue = summaryItem();
         toValue = summaryItem();
@@ -43,24 +41,20 @@ public class RouteResultTableView extends VBox {
                 row("To", toValue),
                 row("Via", viaValue)
         );
-        leftCard.getStyleClass().add("taskb-result-subcard");
 
         VBox rightTop = row("Selected Case", caseValue);
         VBox rightBottom = row("Total Cost", costValue);
-        rightTop.getStyleClass().add("taskb-result-half");
-        rightBottom.getStyleClass().add("taskb-result-half");
-        VBox.setVgrow(rightTop, Priority.ALWAYS);
-        VBox.setVgrow(rightBottom, Priority.ALWAYS);
+        VBox.setVgrow(rightTop, Priority.NEVER);
+        VBox.setVgrow(rightBottom, Priority.NEVER);
 
         VBox rightCard = new VBox(0, rightTop, rightBottom);
-        rightCard.getStyleClass().add("taskb-result-subcard");
 
         HBox columns = new HBox(14, leftCard, rightCard);
         columns.getStyleClass().add("taskb-result-columns");
         leftCard.prefWidthProperty().bind(columns.widthProperty().multiply(0.44));
         rightCard.prefWidthProperty().bind(columns.widthProperty().multiply(0.56));
 
-        getChildren().addAll(title, divider, columns);
+        getChildren().addAll(title, columns);
     }
 
     public void update(TaskBResultAdapter.RouteCase routeCase) {
